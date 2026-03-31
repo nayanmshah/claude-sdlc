@@ -1,0 +1,56 @@
+name: enterprise
+description: Full SDLC with compliance gates, SOC 2 documentation, and mandatory review at every stage.
+
+stages:
+  - name: brainstorm
+    skill: brainstorm
+    gate: review
+    rules:
+      - output-format
+
+  - name: prd
+    skill: prd
+    gate: review
+    rules:
+      - output-format
+      - compliance-soc2
+
+  - name: architect
+    skill: architect
+    gate: review
+    rules:
+      - output-format
+      - compliance-soc2
+
+  - name: plan
+    skill: plan
+    gate: review
+    rules:
+      - output-format
+
+  - name: develop
+    skill: develop
+    gate: review
+    rules:
+      - code-style
+      - security-baseline
+
+  - name: test
+    skill: test
+    gate: review
+    rules:
+      - output-format
+
+  - name: security
+    skill: security
+    gate: review
+    rules:
+      - security-baseline
+      - compliance-soc2
+
+  - name: deploy
+    skill: deploy
+    gate: review
+    rules:
+      - security-baseline
+      - compliance-soc2

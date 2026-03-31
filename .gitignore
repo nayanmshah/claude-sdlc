@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.js.map
+projects/*/artifacts/*.md
+!projects/example/
+projects/*/state.json
+.DS_Store

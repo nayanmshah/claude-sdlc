@@ -1,0 +1,26 @@
+name: rapid-prototype
+description: Lean 4-stage pipeline for prototypes and MVPs. Skips formal security review and uses auto gates for speed.
+
+stages:
+  - name: brainstorm
+    skill: brainstorm
+    gate: auto
+    rules:
+      - output-format
+
+  - name: plan
+    skill: plan
+    gate: auto
+    rules:
+      - output-format
+
+  - name: develop
+    skill: develop
+    gate: auto
+    rules:
+      - code-style
+
+  - name: deploy
+    skill: deploy
+    gate: review
+    rules: []

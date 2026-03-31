@@ -1,0 +1,52 @@
+name: standard
+description: Full 8-stage SDLC pipeline for production projects
+
+stages:
+  - name: brainstorm
+    skill: brainstorm
+    gate: review
+    rules:
+      - output-format
+
+  - name: prd
+    skill: prd
+    gate: review
+    rules:
+      - output-format
+
+  - name: architect
+    skill: architect
+    gate: review
+    rules:
+      - output-format
+
+  - name: plan
+    skill: plan
+    gate: review
+    rules:
+      - output-format
+
+  - name: develop
+    skill: develop
+    gate: auto
+    rules:
+      - code-style
+      - security-baseline
+
+  - name: test
+    skill: test
+    gate: auto
+    rules:
+      - output-format
+
+  - name: security
+    skill: security
+    gate: review
+    rules:
+      - security-baseline
+
+  - name: deploy
+    skill: deploy
+    gate: review
+    rules:
+      - security-baseline

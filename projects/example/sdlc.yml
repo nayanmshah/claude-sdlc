@@ -1,0 +1,36 @@
+project: example
+domain: web
+workflow: standard
+description: >
+  A task management SaaS application with team collaboration features,
+  real-time updates, and integrations with GitHub and Slack.
+
+skill-overrides:
+  brainstorm:
+    extends: domains/web/brainstorm
+    mixins:
+      - mixins/github-actions
+    extend:
+      - instructions
+    sections:
+      instructions: |
+        ### Project-Specific Context:
+        - This is a B2B SaaS product targeting engineering teams
+        - Must integrate with GitHub Issues and Slack
+        - Team size: 2-3 engineers, 3-month initial timeline
+
+  deploy:
+    extends: domains/web/deploy
+    mixins:
+      - mixins/github-actions
+      - mixins/docker
+      - mixins/aws
+    override:
+      - constraints
+    sections:
+      constraints: |
+        - Deploy to AWS ECS Fargate
+        - Use GitHub Actions for CI/CD
+        - Multi-region: us-east-1 primary, eu-west-1 secondary
+        - RDS PostgreSQL with Multi-AZ
+        - Target: 99.9% availability SLA
